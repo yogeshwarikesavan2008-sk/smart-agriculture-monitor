@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Sensor rules (soil status, pump control, simulated step) are pure functions in `src/lib/farm.ts`, tested in `src/test/farm.test.ts`; UI reads them through `src/hooks/use-farm-simulation.ts`. Why: a real sensor feed can replace the hook without touching the rules or the screens.
